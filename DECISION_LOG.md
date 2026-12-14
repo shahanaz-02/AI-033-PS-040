@@ -1,0 +1,16 @@
+# Decision Log — PS-040 Cinema & Event Ticketing
+
+1. **D-01 (Language & Runtime):** Chose Python 3.10+ with zero third-party runtime dependencies (stdlib `decimal`, `datetime`, `dataclasses`, `enum`) and `pytest` for testing to keep execution deterministic and portable.
+2. **D-02 (Exact Monetary Arithmetic):** Used `decimal.Decimal` with `ROUND_HALF_UP` to 2 decimal places (`0.01`) instead of IEEE-754 floats to prevent rounding drift in GST and discount calculations.
+3. **D-03 (Deterministic Clock Injection):** Commands accept explicit timestamps (`YYYY-MM-DDTHH:MM:SS`) rather than reading wall-clock `datetime.now()`, enabling reproducible testing of 8-minute hold expiries and 4-hour cancellation boundaries.
+4. **D-04 (Atomic Hold Replacement):** When a user issues a second hold on the same show (BR-01), the new hold is validated against a seat map where the user's prior hold is tentatively excluded so a failed validation does not destroy a valid existing hold, and a successful hold does not double-count the old hold in occupancy.
+5. **D-05 (Single-Gap Boundary Definition):** Evaluated BR-02 single-gap rule against both `BOOKED` and active `HELD` seats as occupied boundaries so concurrent holds cannot strand an unsellable single seat.
+6. **D-06 (Contiguity Scope):** Enforced same-row contiguity strictly for holds of `2..4` seats as specified in BR-02, while allowing `5..10` seat group holds to span rows while still respecting the single-gap check per row.
+7. **D-07 (Booking-Level Offer Non-Stacking):** Compared total booking discount of `GROUP` (10% across all seats) vs `MATINEE` (Rs 50 across `CLASSIC`/`PRIME` seats) and applied the single higher-value offer across the booking so the two offers never mix.
+8. **D-08 (Loyalty Redemption Granularity):** Interpreted `100 points = Rs 50` as `Rs 0.50` per integer point so any `50%` ticket cap (even odd rupee amounts) can be reached cleanly without stranding points.
+9. **D-09 (Loyalty Before Entertainment GST):** Applied offer and loyalty discounts before evaluating the `<= Rs 100` (12%) vs `> Rs 100` (18%) GST slab per ticket so tax reflects the actual net ticket consideration; proportional allocation ensures exact sum matching.
+10. **D-10 (Marginal Convenience Fee Slabs):** Implemented BR-05 as tiered marginal pricing (`Rs 30` for tickets 1–2, `Rs 25` for tickets 3+), plus `18%` GST on the fee total.
+11. **D-11 (Strict Inequality at 4-Hour Cancellation):** Mapped `> 4h` strictly (`delta > 4h`) to 75% refund and `2h <= delta <= 4h` to 50% refund, ensuring cancellation at `04:00:00` receives 50%.
+12. **D-12 (Cancellation Refund Basis):** User cancellation refunds `75%` / `50%` / `0%` of the net ticket price (fees non-refundable), whereas venue show cancellation refunds `100%` of `grand_total` (tickets + ticket GST + convenience fee + fee GST) and ensures `2x` net earned points.
+13. **D-13 (Re-Hold Window for BR-12):** Defined "within the same minute" for released `RECLINER` seats as `0 <= (new_hold_time - released_at) <= 60 seconds` and `new_user_id != prev_user_id`, avoiding midnight/minute-boundary edge artifacts.
+14. **D-14 (A-Rated Age Validation):** Required an explicit list of integer ages matching the held seat count when booking an `A`-rated show; missing or `< 18` ages reject the booking without silently dropping the hold.
