@@ -37,9 +37,9 @@ Work is partitioned into three cohesive modules for independent ownership and vi
 
 | Module | Owner | Files Owned | Responsibilities |
 | :--- | :--- | :--- | :--- |
-| **Module 1: Venue, Seat Map & Hold Engine** | Team Member 1 *(assign name)* | `ticketing/models.py`, `ticketing/seat_validator.py`, `ticketing/hold_engine.py` | Domain entities, venue/screen/show setup, BR-01 hold lifecycle & expiry, BR-02 contiguity & single-gap rule, BR-12 RECLINER re-hold occupancy cache |
-| **Module 2: Pricing, Offers, Tax & Loyalty** | Team Member 2 *(assign name)* | `ticketing/pricing.py`, `ticketing/loyalty.py` | BR-03 dynamic multiplier, BR-04 time-to-show vs opening day, BR-05 convenience fee + GST, BR-06 entertainment GST slabs, BR-07 group vs BR-08 matinee non-stacking, BR-09 loyalty earn/redeem/reversal |
-| **Module 3: Bookings, Refunds, Reporting & CLI** | Team Member 3 *(assign name)* | `ticketing/booking_service.py`, `ticketing/reporting.py`, `ticketing/command_runner.py`, `ticketing/__main__.py` | BR-11 age check, booking confirmation, BR-10 user & venue cancellations, itemized invoices, occupancy reports, command-file runner |
+| **Module 1: Venue, Seat Map & Hold Engine** | Team Member 1 *Jinkala Shahanaz* | `ticketing/models.py`, `ticketing/seat_validator.py`, `ticketing/hold_engine.py` | Domain entities, venue/screen/show setup, BR-01 hold lifecycle & expiry, BR-02 contiguity & single-gap rule, BR-12 RECLINER re-hold occupancy cache |
+| **Module 2: Pricing, Offers, Tax & Loyalty** | Team Member 2 *Jason Cyrus* | `ticketing/pricing.py`, `ticketing/loyalty.py` | BR-03 dynamic multiplier, BR-04 time-to-show vs opening day, BR-05 convenience fee + GST, BR-06 entertainment GST slabs, BR-07 group vs BR-08 matinee non-stacking, BR-09 loyalty earn/redeem/reversal |
+| **Module 3: Bookings, Refunds, Reporting & CLI** | Team Member 3 *Jerusha S* | `ticketing/booking_service.py`, `ticketing/reporting.py`, `ticketing/command_runner.py`, `ticketing/__main__.py` | BR-11 age check, booking confirmation, BR-10 user & venue cancellations, itemized invoices, occupancy reports, command-file runner |
 
 ---
 
