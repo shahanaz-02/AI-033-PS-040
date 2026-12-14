@@ -1,0 +1,14 @@
+# 1. Define venue, screen, and show
+ADD_VENUE V1 "PVR Phoenix"
+ADD_SCREEN V1 S1 "Audi 1" A:RECLINER:6,B:PRIME:8,C:CLASSIC:8
+ADD_SHOW SH-01 V1 S1 "Dune: Messiah" 2026-12-20T19:00:00 2026-12-18 A 500 300 150
+
+# 2. Hold 2 PRIME seats (B1, B2) for user U01
+HOLD 2026-12-20T12:00:00 SH-01 U01 B1,B2
+
+# 3. Confirm within 8 minutes (A-rated show requires ages >= 18)
+CONFIRM_BOOKING 2026-12-20T12:02:00 HOLD-0001 ages=24,27
+
+# 4. Print the itemized invoice and seat map
+PRINT_INVOICE BKG-0001
+SHOW_REPORT 2026-12-20T12:03:00 SH-01
